@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vprormq
+  labels:
+    app: vprormq
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vprormq
+  template:
+    metadata:
+      labels:
+        app: vprormq
+    spec:
+      containers:
+      - name: vprormq
+        image: rabbitmq:latest
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        ports:
+        - name: vprormq-port
+          containerPort: 5672
+        env: 
+          - name: RABBITMQ_DEFAULT_USER
+            valueFrom: 
+              secretKeyRef: 
+                name: app-secret
+                key: rmq-pass
+          - name: RABBITMQ_DEFAULT_USER
+            value: "guest"
