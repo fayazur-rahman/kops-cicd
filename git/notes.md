@@ -40,3 +40,5 @@ git push origin branch-name   # push branch to GitHub
 git log --oneline             # compact commit history
 ```
 
+
+## Added a new line
