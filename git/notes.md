@@ -42,3 +42,4 @@ git log --oneline             # compact commit history
 
 
 ## Added a new line
+## Commit message convention
