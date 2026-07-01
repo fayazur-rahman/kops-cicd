@@ -44,3 +44,5 @@ git log --oneline             # compact commit history
 ## Added a new line
 ## Commit message convention
 ##Revert vs Reset
+
+git tag -a v1.1 -m 'always with a message'
